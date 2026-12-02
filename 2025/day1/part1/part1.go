@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/RedStylzZ/AdventOfCode/2025/internal/helpers"
+	"github.com/RedStylzZ/AdventOfCode/internal/helpers"
 )
 
 const CORRECT_TEST_SOLUTION = 3
