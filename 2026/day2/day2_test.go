@@ -27,3 +27,25 @@ func TestCalculateTravelDistance(t *testing.T) {
 		})
 	}
 }
+
+func TestRearrangeProgram(t *testing.T) {
+	tests := []struct {
+		name        string
+		program     string
+		wantProgram string
+	}{
+		{name: "INPUT 1", program: "rybryb", wantProgram: "rrbbyy"},
+		{name: "INPUT 2", program: "vrvbvg", wantProgram: "rvvvbg"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := rearrangeProgram(tt.program)
+
+			if got != tt.wantProgram {
+				t.Errorf("rearrangeProgram(%s) = %s, want %s",
+					tt.program, got, tt.wantProgram)
+			}
+		})
+	}
+}
