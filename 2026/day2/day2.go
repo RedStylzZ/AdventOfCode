@@ -20,59 +20,30 @@ const (
 const START_COLOR = RED
 const PATTERN = "roygbv"
 
-func findNextColorIdx(currentIdx int, color Color) int {
-	i := currentIdx
-	for {
-		i++
-		if i >= len(PATTERN) {
-			i = 0
-		}
-		if rune(PATTERN[i]) == color {
-			return i
-		}
-	}
-}
-
 func calculateDistance(current, next, maxLength int) int {
-	var result int
-	if next >= current {
-		result = next - current
-	} else {
-		result = (maxLength - current) + next
-	}
-
-	if result == 0 {
+	if current == next {
 		return maxLength
 	}
-	return result
+	if next > current {
+		return next - current
+	}
+	return (maxLength - current) + next
 }
 
 func calculateProgramTravelDistance(program string) int {
 	currentIdx := 0
 	distance := 0
 	for _, color := range program {
-		newIdx := findNextColorIdx(currentIdx, color)
+		newIdx := strings.Index(PATTERN, string(color))
 		if newIdx == -1 {
 			log.Fatalf("color %q not found", color)
 		}
 
-		calculated := calculateDistance(currentIdx, newIdx, len(PATTERN))
-		distance += calculated
+		distance += calculateDistance(currentIdx, newIdx, len(PATTERN))
 		currentIdx = newIdx
 	}
 
 	return distance
-}
-
-func runPartOne(filename string) (int, error) {
-	program, err := os.ReadFile(filename)
-	if err != nil {
-		return 0, err
-	}
-
-	distance := calculateProgramTravelDistance(string(program))
-
-	return distance, nil
 }
 
 func getNextFartherstColor(colorMap map[Color]int, currentColor Color) Color {
@@ -82,8 +53,8 @@ func getNextFartherstColor(colorMap map[Color]int, currentColor Color) Color {
 			idx = len(PATTERN) - 1
 		}
 		color := Color(PATTERN[idx])
-		count, ok := colorMap[color]
-		if ok && count != 0 {
+		_, ok := colorMap[color]
+		if ok {
 			return color
 		}
 		idx--
@@ -113,25 +84,21 @@ func rearrangeProgram(program string) string {
 	return string(newProgram)
 }
 
-func runPartTwo(filename string) (int, error) {
-	program, err := os.ReadFile(filename)
+func main() {
+	program, err := os.ReadFile("input/input.txt")
 	if err != nil {
-		return 0, err
+		log.Fatal(err)
 	}
 
-	distance := calculateProgramTravelDistance(rearrangeProgram(string(program)))
-
-	return distance, nil
-}
-
-func main() {
-	sum, err := runPartOne("input/input.txt")
+	// Part 1
+	sum := calculateProgramTravelDistance(string(program))
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Printf("Day 2 Part 1: %d", sum)
 
-	sum, err = runPartTwo("input/input.txt")
+	// Part 2
+	sum = calculateProgramTravelDistance(rearrangeProgram(string(program)))
 	if err != nil {
 		log.Fatal(err)
 	}
