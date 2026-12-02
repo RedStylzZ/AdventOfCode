@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"log"
-	"slices"
 	"sort"
 	"strconv"
 
@@ -41,11 +40,12 @@ func calculateIDs(filename string, reverse bool) (int, error) {
 		counters = append(counters, counter)
 	}
 	sort.Slice(counters, func(i, j int) bool {
-		return counters[i].Count > counters[j].Count
+		result := counters[i].Count > counters[j].Count
+		if reverse {
+			return !result
+		}
+		return result
 	})
-	if reverse {
-		slices.Reverse(counters)
-	}
 
 	return counters[0].ID * counters[1].ID * counters[2].ID, nil
 }
