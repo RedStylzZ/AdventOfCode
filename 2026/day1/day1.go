@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"slices"
 	"sort"
 	"strconv"
 
@@ -14,7 +15,7 @@ type Counter struct {
 	Count int
 }
 
-func PartOne(filename string) (int, error) {
+func calculateIDs(filename string, reverse bool) (int, error) {
 	lines, err := helpers.ReadAndSplitFile(filename)
 	if err != nil {
 		return 0, err
@@ -42,28 +43,44 @@ func PartOne(filename string) (int, error) {
 	sort.Slice(counters, func(i, j int) bool {
 		return counters[i].Count > counters[j].Count
 	})
-
-	for _, count := range counters[:3] {
-		fmt.Printf("%d:%d\n", count.ID, count.Count)
+	if reverse {
+		slices.Reverse(counters)
 	}
+
 	return counters[0].ID * counters[1].ID * counters[2].ID, nil
 }
 
-const TEST_SOLUTION = 186276
+const PART_1_TEST_SOLUTION = 186276
+const PART_2_TEST_SOLUTION = 193050
 
 func main() {
-	sum, err := PartOne("input/test.txt")
+	sum, err := calculateIDs("input/test.txt", false)
 	if err != nil {
 		log.Fatal(err)
 	}
-	if sum != TEST_SOLUTION {
-		log.Fatalf("test failed. got %d wanted %d", sum, TEST_SOLUTION)
+	if sum != PART_1_TEST_SOLUTION {
+		log.Fatalf("test part 1 failed. got %d wanted %d", sum, PART_1_TEST_SOLUTION)
 	}
 	log.Println("Test Success")
 
-	sum, err = PartOne("input/input.txt")
+	sum, err = calculateIDs("input/input.txt", false)
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Printf("Day 1 Part 1: %d", sum)
+
+	sum, err = calculateIDs("input/test.txt", true)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if sum != PART_2_TEST_SOLUTION {
+		log.Fatalf("test part 2 failed. got %d wanted %d", sum, PART_2_TEST_SOLUTION)
+	}
+	log.Println("Test Success")
+
+	sum, err = calculateIDs("input/input.txt", true)
+	if err != nil {
+		log.Fatal(err)
+	}
+	log.Printf("Day 1 Part 2: %d", sum)
 }
